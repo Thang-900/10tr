@@ -13,11 +13,20 @@ public class GunnerAttackDisplay : MonoBehaviour
 
     public bool changeDirection = false;
     public bool isAttacking = false; // Cờ đang tấn công
+    public AudioClip gunShotSound;   // Âm thanh bắn
+    private AudioSource audioSource; // Bộ phát âm thanh
+
 
     public System.Action OnAttackEnd; // Event báo animation đánh xong
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
         moveDisplay = GetComponent<GunnerIdleAndMoveDisplay>();
         bulletCount = GetComponent<BulletCount>();
         atkCheck = GetComponent<AIMoveToSafeAtkCheckRange>();
@@ -124,6 +133,10 @@ public class GunnerAttackDisplay : MonoBehaviour
     {
         if (isAttacking) return;
         isAttacking = true;
+        if (gunShotSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(gunShotSound);
+        }
         // Gọi animation Attack, hoặc enable vfx
         // Tại cuối animation sẽ gọi OnAttackAnimationEnd() qua event
     }

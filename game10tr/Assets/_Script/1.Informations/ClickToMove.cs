@@ -17,8 +17,15 @@ public class ClickToMove : MonoBehaviour
     private HarmerPositions harmerPositions;
     private GunnerPositions gunnerPositions;
 
+    public AudioClip selectSound;        // âm thanh khi chọn nhân vật
+    public AudioClip moveSound;          // âm thanh khi click điểm đến
+    private AudioSource audioSource;
+
     [Header("Selection Indicator")]
     public GameObject selectionIndicator;
+
+    [Header("Destination Indicator")]
+    public GameObject destinationIndicatorPrefab; // prefab mũi tên/marker
 
     private void Awake()
     {
@@ -33,6 +40,8 @@ public class ClickToMove : MonoBehaviour
 
         if (selectionIndicator != null)
             selectionIndicator.SetActive(false);
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
     }
 
     void Update()
@@ -57,6 +66,8 @@ public class ClickToMove : MonoBehaviour
         if (hit.collider != null && hit.collider.gameObject == gameObject)
         {
             SetSelected(true);
+            if (selectSound != null)
+                audioSource.PlayOneShot(selectSound);
             Debug.Log($"Chọn: {hit.collider.name} tại {rayOrigin}");
         }
         else
@@ -80,17 +91,26 @@ public class ClickToMove : MonoBehaviour
             Vector3 destination = hit.point;
             Debug.Log($"Di chuyển đến: {destination}");
 
+            // Gửi lệnh di chuyển
             if (bomAI != null)
                 bomAI.IssuePlayerMoveOrder(destination);
             else if (harmerPositions != null)
                 harmerPositions.IssuePlayerMoveOrder(destination);
             else if (gunnerPositions != null)
                 gunnerPositions.IssuePlayerMoveOrder(destination);
+
+            // Hiện đích đến
+            if (destinationIndicatorPrefab != null)
+            {
+                Instantiate(destinationIndicatorPrefab, destination, Quaternion.identity);
+            }
         }
         else
         {
             Debug.Log("Không trúng mặt đất.");
         }
+        if (moveSound != null)
+            audioSource.PlayOneShot(moveSound);
     }
 
     void SetSelected(bool v)

@@ -12,6 +12,7 @@ public class Bomb : MonoBehaviour
     public float damageZone = 5f;
     public string enemyTag = "Enemy"; // Tag của kẻ địch để xác định đối tượng nhận sát thương
     public float BomDamage=80; // Sát thương của bom, sẽ được tính toán dựa trên hệ thống đã chọn
+    [SerializeField]public AudioClip explosionSound; // gán file âm thanh trong Inspector
 
     private Vector3 startPosition;
     private Vector3 targetPosition;
@@ -121,6 +122,8 @@ public class Bomb : MonoBehaviour
         hasExploded = true;
 
         animator.SetBool("isExplosing", true);
+        if (explosionSound != null)
+            AudioSource.PlayClipAtPoint(explosionSound, transform.position,1f);
         //DamageEnemies();
     }
 

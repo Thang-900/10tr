@@ -10,10 +10,14 @@ public class HarmerAttackDisplay : MonoBehaviour
     private Vector2 directionToEnemy;
     private GameObject currentAttackObj;
 
+    public AudioClip HarmerSound;   // Âm thanh bắn
+    private AudioSource audioSource; // Bộ phát âm thanh
+
     public Action OnAttackEnd; // Callback báo khi animation đánh xong
     public bool isAttacking { get; private set; } = false; // Trạng thái tấn công
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         atkCheck = GetComponent<AIMoveToSafeAtkCheckRange>();
         harmerPositions = GetComponent<HarmerPositions>();
 
@@ -37,7 +41,7 @@ public class HarmerAttackDisplay : MonoBehaviour
         if (atkCheck.closestEnemy == null || isAttacking) return; // Không đánh nếu đang đánh
 
         isAttacking = true; // Bắt đầu đánh
-
+        audioSource.PlayOneShot(HarmerSound);
         // Tính hướng tấn công
         directionToEnemy = (atkCheck.closestEnemy.position - transform.position).normalized;
         string atkDir = GetDirectionName(directionToEnemy);

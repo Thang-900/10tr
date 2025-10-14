@@ -74,7 +74,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 480506277
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: a1d2c3029bbe43c2b4d73714e17e3c56, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -122,6 +122,7 @@ MonoBehaviour:
   damageZone: 4
   enemyTag: Enemy
   BomDamage: 80
+  explosionSound: {fileID: 8300000, guid: 931065cb3164b4744893760cd5f6946f, type: 3}
 --- !u!95 &6174720103092269975
 Animator:
   serializedVersion: 5
